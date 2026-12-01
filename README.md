@@ -108,13 +108,3 @@ la organización de los archivos y la corrección de errores. El análisis, las 
 negocio y la revisión final son trabajo del equipo. El detalle por integrante está en
 [`Auditoria/Auditoria.md`](Auditoria/Auditoria.md).
 
-## 8. Estado de la entrega
-
-| Entregable | Estado |
-| :--- | :--- |
-| Fase 1 — Definición y modelado | Terminada |
-| Fase 2 — Arquitectura de información y diseño | Terminada |
-| Fase 3 — Front-end HTML5 y CSS3 | Terminada |
-| Fase 4 — Back-end PHP y MySQL | Terminada |
-| Documento consolidado | Terminado |
-| Revisión visual en navegador de escritorio | Hecha en Chrome; la de móvil queda pendiente del equipo, guiada por `PRUEBAS.md` |
