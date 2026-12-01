@@ -22,10 +22,10 @@
 * **Sitio publicado (Fase 3):** [walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas](https://walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas/)
 * **Prototipo en Figma:** [Prototipo Sistema Reserva Canchas](https://www.figma.com/make/EEvgplJ9O26WOvQ37D1Pan/Prototipo-Sistema-Reserva-Canchas)
 
-> **Documento consolidado:** el informe completo de las cuatro fases (contenido de los PDF de
-> Fase 1 y Fase 2, informe de Fase 3, documentación de Fase 4 y todas las tablas de auditoría)
-> está en [`Documentacion Proyecto Birrias de One - Fases 1 a 4.docx`](Documentacion%20Proyecto%20Birrias%20de%20One%20-%20Fases%201%20a%204.docx).
-> Este README queda como resumen y guía de navegación del repositorio.
+> **Documento consolidado:** el informe completo de las cuatro fases está en
+> [`Documentacion final.pdf`](Documentacion%20final.pdf).
+> Las tablas de auditoría van aparte, en `Auditoria/`. Este README queda como resumen y guía de
+> navegación del repositorio.
 
 ---
 
@@ -68,6 +68,7 @@
 
 Instrucciones de instalación, modelo de datos y reglas detalladas: [`Codigo del proyecto fase 4/README.md`](Codigo%20del%20proyecto%20fase%204/README.md).
 
+
 ### Cómo ejecutar
 
 1. Copia `Codigo del proyecto fase 4` dentro de `C:\xampp\htdocs\` (por ejemplo como `birrias-fase4`).
@@ -82,13 +83,14 @@ Las cuentas de prueba usan la contraseña `123`: `admin@birrias.com` (administra
 
 ```text
 Sw-para-reserva-de-canchas-e-instalaciones-deportivas/
-├── Documentacion Proyecto Birrias de One - Fases 1 a 4.docx   Informe consolidado
+├── Documentacion final.pdf                                    Informe consolidado
 ├── Fase 1 Proyecto reserva canchas.pdf                        Informe de Fase 1
 ├── Fase 2 Proyecto reserva canchas.pdf                        Informe de Fase 2
-├── Auditoria/                                                 Auditoría, prompts y anexos
+├── Auditoria/                                                 Auditoría, prompts y accesibilidad
 ├── Wireframes/                                                Wireframes de las 6 vistas
 ├── Codigo del proyecto Fase 3/                                Front-end HTML5 + CSS3
-├── Codigo del proyecto fase 4/                                Back-end PHP + MySQL
+├── Codigo del proyecto fase 4/                                Back-end PHP + MySQL (local)
+├── Codigo para InfinityFree/                                  La misma Fase 4 lista para el hosting
 ├── index.html                                                 Portada publicada en GitHub Pages
 └── README.md
 ```
@@ -97,10 +99,11 @@ Sw-para-reserva-de-canchas-e-instalaciones-deportivas/
 
 | Documento | Contenido |
 | :--- | :--- |
-| [`Documentacion Proyecto Birrias de One - Fases 1 a 4.docx`](Documentacion%20Proyecto%20Birrias%20de%20One%20-%20Fases%201%20a%204.docx) | Informe consolidado de las cuatro fases, con diagramas, wireframes y auditoría |
-| [`Codigo del proyecto fase 4/README.md`](Codigo%20del%20proyecto%20fase%204/README.md) | Instalación, estructura, modelo de datos, reglas y verificación del sistema |
+| [`Documentacion final.pdf`](Documentacion%20final.pdf) | Informe consolidado de las cuatro fases, con diagramas y wireframes |
+| [`Codigo del proyecto fase 4/README.md`](Codigo%20del%20proyecto%20fase%204/README.md) | Instalación, estructura, modelo de datos y reglas del sistema |
 | [`Auditoria/Auditoria.md`](Auditoria/Auditoria.md) | Tablas de auditoría y uso de IA de las cuatro fases |
 | [`Auditoria/prompts.md`](Auditoria/prompts.md) | Registro de las consultas hechas a los asistentes de IA |
+| [`Auditoria/Accesibilidad.md`](Auditoria/Accesibilidad.md) | Contraste, teclado, lector de pantalla y resultado de Lighthouse |
 | [`Auditoria/Anexos.pdf`](Auditoria/Anexos.pdf) | Material de clase sobre planificación de aplicaciones web |
 
 ## 7. Uso de inteligencia artificial
@@ -121,4 +124,6 @@ negocio y la revisión final son trabajo del equipo. El detalle por integrante e
 | Fase 3 — Front-end HTML5 y CSS3 | Terminada |
 | Fase 4 — Back-end PHP y MySQL | Terminada |
 | Documento consolidado | Terminado |
+| Accesibilidad | Lighthouse 100 en las cinco vistas públicas; falta la pasada con Narrador |
+| Publicación en hosting | Pendiente de subir a InfinityFree y pegar la URL |
 | Revisión visual en navegador de escritorio | Hecha en Chrome; la revisión en móvil queda pendiente del equipo |
