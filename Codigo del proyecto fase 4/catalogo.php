@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
       <!-- Filtros -->
       <aside class="sidebar-filtros">
         <div class="flex-between" style="margin-bottom:18px;">
-          <h3>Filtros de búsqueda</h3>
+          <h2 class="filtro-titulo-panel">Filtros de búsqueda</h2>
           <a href="catalogo.php" class="btn-limpiar-filtros" title="Quitar todos los filtros">
             <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
             <span>Limpiar</span>
@@ -78,7 +78,7 @@ require __DIR__ . '/includes/header.php';
 
         <form action="catalogo.php" method="GET">
           <div style="margin-bottom:20px;">
-            <h4 class="filtro-titulo">Disciplina</h4>
+            <h3 class="filtro-titulo">Disciplina</h3>
             <div class="filtro-opciones">
               <?php foreach ($deportesValidos as $deporte): ?>
                 <label class="filtro-label">
@@ -91,7 +91,7 @@ require __DIR__ . '/includes/header.php';
           </div>
 
           <div style="margin-bottom:20px; border-top:1px solid var(--color-borde); padding-top:16px;">
-            <h4 class="filtro-titulo">Cubierta</h4>
+            <h3 class="filtro-titulo">Cubierta</h3>
             <div class="filtro-opciones">
               <?php foreach ($cubiertasValidas as $cubierta): ?>
                 <label class="filtro-label">
@@ -104,7 +104,7 @@ require __DIR__ . '/includes/header.php';
           </div>
 
           <div class="filtro-seccion">
-            <h4 class="filtro-titulo">Tipo de Superficie</h4>
+            <h3 class="filtro-titulo">Tipo de Superficie</h3>
             <div class="filtro-opciones">
               <?php foreach ($superficiesValidas as $superficie): ?>
                 <label class="filtro-label">

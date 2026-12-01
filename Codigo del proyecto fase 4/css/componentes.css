@@ -257,7 +257,7 @@
   width: 100%;
   padding: 12px;
   background: #25D366;
-  color: #fff;
+  color: #0f172a;
   font-weight: 700;
   font-size: 0.95rem;
   border: none;
@@ -269,6 +269,7 @@
 
 .btn-whatsapp-confirmar:hover {
   background: #1eb956;
+  color: #0f172a;
   text-decoration: none;
 }
 

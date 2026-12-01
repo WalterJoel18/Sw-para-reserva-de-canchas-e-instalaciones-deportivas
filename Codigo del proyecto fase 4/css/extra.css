@@ -3,6 +3,41 @@
    (se cargan después de estilos.css, componentes.css y responsive.css)
    ========================================================================== */
 
+/* Texto solo para lectores de pantalla (no ocupa espacio ni se ve) */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Título del panel de filtros del catálogo (h2 por jerarquía de títulos) */
+.filtro-titulo-panel {
+  font-size: 1.1rem;
+  color: var(--color-primario);
+  margin: 0;
+}
+
+/* Controles que anulaban el contorno del navegador: recuperan el foco visible */
+.faq-summary:focus-visible,
+.hero-campo-select:focus-visible,
+.hero-buscador-select:focus-visible {
+  outline: 3px solid var(--color-verde);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* El pie va sobre fondo oscuro: el texto necesita más contraste que --color-texto-suave */
+.footer-inferior,
+.footer-inferior p {
+  color: #cbd5e1;
+}
+
 /* Enlace de salto para navegación por teclado (WCAG 2.4.1) */
 .saltar-contenido {
   position: absolute;

@@ -5,7 +5,7 @@
         <div class="footer-col">
           <div class="footer-logo-header">
             <span class="logo-icono">
-              <img src="img/iconos/iconologomarca.svg" alt="Birrias de One" width="22" height="22">
+              <img src="img/iconos/iconologomarca.svg" alt="" width="22" height="22">
             </span>
             <h3 class="footer-logo-texto">Birrias de One</h3>
           </div>

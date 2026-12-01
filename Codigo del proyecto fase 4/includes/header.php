@@ -19,10 +19,10 @@ $enlacesNav = [
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($titulo) ?></title>
-  <link rel="stylesheet" href="css/estilos.css?v=6">
-  <link rel="stylesheet" href="css/componentes.css?v=6">
-  <link rel="stylesheet" href="css/responsive.css?v=6">
-  <link rel="stylesheet" href="css/extra.css?v=6">
+  <link rel="stylesheet" href="css/estilos.css?v=8">
+  <link rel="stylesheet" href="css/componentes.css?v=8">
+  <link rel="stylesheet" href="css/responsive.css?v=8">
+  <link rel="stylesheet" href="css/extra.css?v=8">
 </head>
 <body>
 
@@ -33,14 +33,15 @@ $enlacesNav = [
     <div class="contenedor nav-contenedor">
       <a href="index.php" class="logo-marca">
         <span class="logo-icono">
-          <img src="img/iconos/iconologomarca.svg" alt="Birrias de One" width="22" height="22">
+          <img src="img/iconos/iconologomarca.svg" alt="" width="22" height="22">
         </span>
         <span>Birrias de One</span>
       </a>
 
       <nav aria-label="Navegación principal">
         <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Abrir menú de navegación">
-        <label for="nav-toggle" class="btn-hamburguesa" aria-label="Menú principal">
+        <label for="nav-toggle" class="btn-hamburguesa">
+          <span class="solo-lectores">Menú principal</span>
           <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </label>
         <ul class="nav-enlaces">

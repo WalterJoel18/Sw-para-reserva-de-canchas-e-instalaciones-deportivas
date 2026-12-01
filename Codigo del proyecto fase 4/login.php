@@ -130,7 +130,7 @@ require __DIR__ . '/includes/header.php';
 
     <a href="index.php" class="logo-marca auth-logo">
       <span class="logo-icono">
-        <img src="img/iconos/iconologomarca.svg" alt="Birrias de One" width="26" height="26">
+        <img src="img/iconos/iconologomarca.svg" alt="" width="26" height="26">
       </span>
       <span>Birrias de One</span>
     </a>
