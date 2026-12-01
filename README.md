@@ -66,8 +66,6 @@
 * **Errores:** pantallas propias en lugar de errores de PHP para formularios vencidos, fallos internos y base de datos sin conexión.
 * **Panel administrativo:** métricas del día, edición y pausa de canchas, validación de abonos, cobro en sitio, reserva asistida en mostrador, usuarios, mensajes y mantenimiento.
 
-Instrucciones de instalación, modelo de datos y reglas detalladas: [`Codigo del proyecto fase 4/README.md`](Codigo%20del%20proyecto%20fase%204/README.md).
-
 
 ### Cómo ejecutar
 
@@ -115,15 +113,4 @@ la organización de los archivos y la corrección de errores. El análisis, las 
 negocio y la revisión final son trabajo del equipo. El detalle por integrante está en
 [`Auditoria/Auditoria.md`](Auditoria/Auditoria.md).
 
-## 8. Estado de la entrega
 
-| Entregable | Estado |
-| :--- | :--- |
-| Fase 1 — Definición y modelado | Terminada |
-| Fase 2 — Arquitectura de información y diseño | Terminada |
-| Fase 3 — Front-end HTML5 y CSS3 | Terminada |
-| Fase 4 — Back-end PHP y MySQL | Terminada |
-| Documento consolidado | Terminado |
-| Accesibilidad | Lighthouse 100 en las cinco vistas públicas; falta la pasada con Narrador |
-| Publicación en hosting | Pendiente de subir a InfinityFree y pegar la URL |
-| Revisión visual en navegador de escritorio | Hecha en Chrome; la revisión en móvil queda pendiente del equipo |
