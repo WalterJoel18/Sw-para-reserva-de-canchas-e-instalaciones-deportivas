@@ -22,11 +22,6 @@
 * **Sitio publicado (Fase 3):** [walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas](https://walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas/)
 * **Prototipo en Figma:** [Prototipo Sistema Reserva Canchas](https://www.figma.com/make/EEvgplJ9O26WOvQ37D1Pan/Prototipo-Sistema-Reserva-Canchas)
 
-> **Documento consolidado:** el informe completo de las cuatro fases (contenido de los PDF de
-> Fase 1 y Fase 2, informe de Fase 3, documentación de Fase 4 y todas las tablas de auditoría)
-> está en [`Documentacion Proyecto Birrias de One - Fases 1 a 4.docx`](Documentacion%20Proyecto%20Birrias%20de%20One%20-%20Fases%201%20a%204.docx).
-> Este README queda como resumen y guía de navegación del repositorio.
-
 ---
 
 ## 1. El proyecto en breve
