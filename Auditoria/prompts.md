@@ -162,3 +162,44 @@ El siguiente documento recopila los prompts representativos utilizados durante e
 * **Prompt representativo:**
   > "Recomienda plataformas y recursos web para inspirarnos en el diseño de botones modernos, tarjetas de productos y efectos hover atractivos en CSS puro (como Uiverse.io). Además, ¿cómo podemos diseñar microinteracciones con sombras verdes institucionalmente coherentes (`#2E7D32`) y elevaciones suaves al pasar el cursor sobre las tarjetas de deportes y pasos del proceso?"
 * **Uso y aporte intelectual:** Se exploraron patrones de diseño en Uiverse.io y repositorios de componentes UI, adoptando la guía para el botón de limpieza de filtros, las tarjetas con esquinas redondeadas (`border-radius: 24px`), las sombras difusas multicapa (`--sombra-verde`, `--sombra-verde-hover`) y las transiciones con curvas Bézier cúbicas.
+
+
+---
+
+## Fase 4: Back-end PHP y MySQL
+
+### Consulta 18: Estructura de la base de datos
+
+* **Integrante:** Gonzalez, Walter
+* **Herramienta:** Gemini
+* **Objetivo:** Pasar el modelo de clases de la Fase 1 a tablas de MySQL para las reservas por turnos.
+* **Prompt representativo:**
+  > "Tengo el modelo de clases del sistema de canchas (Usuario, Cancha, Reserva, Horario, Bloqueo y Mensaje). Ayúdame a convertirlo en tablas de MySQL, teniendo en cuenta que una reserva puede ocupar varios turnos de una hora y que dos personas no pueden reservar la misma cancha a la misma hora."
+* **Uso y aporte intelectual:** Se tomó la propuesta de separar la cabecera de la reserva de sus bloques horarios, y se agregó la restricción única por cancha, fecha y hora para impedir la doble reserva.
+
+### Consulta 19: Consultas de disponibilidad y reglas de negocio
+
+* **Integrante:** Gonzalez, Walter
+* **Herramienta:** Gemini
+* **Objetivo:** Resolver en SQL la disponibilidad semanal y el cálculo del abono.
+* **Prompt representativo:**
+  > "Necesito una consulta que, para una cancha y una semana, me devuelva cada turno de 06:00 a 22:00 con su estado: libre, ocupado, pendiente o mantenimiento. También necesito calcular el total, el abono del 30 % y el saldo de una reserva de varias horas."
+* **Uso y aporte intelectual:** Se ajustó la consulta para que uniera reservas, bloques y mantenimiento en una sola lectura por semana, y se fijó el redondeo del abono a dos decimales.
+
+### Consulta 20: Organización de archivos y corrección de errores
+
+* **Integrante:** Gonzalez, Walter
+* **Herramienta:** Gemini
+* **Objetivo:** Ordenar el proyecto en carpetas, corregir un error de conexión y comentar el código.
+* **Prompt representativo:**
+  > "El proyecto me daba un error porque chocaba con otro proyecto que tengo en XAMPP. Además tengo todos los archivos sueltos en una sola carpeta. Ayúdame a separar la configuración, los modelos, los includes y los estilos, y a dejar comentarios claros en cada archivo."
+* **Uso y aporte intelectual:** Se adoptó la separación en `config/`, `includes/`, `css/`, `img/` y `sql/`, se corrigió el conflicto de conexión y se revisaron los comentarios para que explicaran la lógica y no lo obvio.
+
+### Consulta 21: Revisión final de coherencia y pruebas
+
+* **Integrante:** Gonzalez, Walter
+* **Herramienta:** Gemini
+* **Objetivo:** Comprobar que el código, el README y la auditoría dicen lo mismo, y probar el sistema completo antes de la entrega.
+* **Prompt representativo:**
+  > "Revisa el proyecto completo: que los textos de la documentación coincidan con lo que hace el código, que los errores se muestren de forma entendible para el usuario, y prueba el registro, las reservas, las cancelaciones y el panel con la base de datos real."
+* **Uso y aporte intelectual:** Se adoptaron mensajes de error propios para formularios vencidos, fallos internos y base de datos sin conexión; se comparó el esquema de las seis tablas con las consultas del código y se corrigieron los textos que ya no coincidían con las pantallas. Las reglas de negocio siguen siendo las definidas por el equipo.

@@ -62,3 +62,31 @@ En estricto apego al marco ético institucional de la Universidad Tecnológica d
 2. **Unificación y saneamiento del DOM:** Fusión y reorganización de contenedores `<div>` que se encontraban innecesariamente fragmentados o separados en las tarjetas y tablas, consolidando una jerarquía limpia y semántica con etiquetas estándar (`<header>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`).
 3. **Propuesta arquitectónica de archivos:** Asesoría técnica para descomponer la estructura de estilos monolítica previa hacia una organización modular limpia (`estilos.css`, `componentes.css`, `responsive.css`), facilitando la mantenibilidad y escalabilidad del código.
 4. **Recomendación de fuentes de inspiración y diseño UI:** Sugerencia de plataformas de referencia visual (como Uiverse.io y repositorios de accesibilidad web) para la inspiración y concepción de botones modernos, tarjetas con esquinas redondeadas y microinteracciones hover enriquecidas con sombras verdes personalizadas.
+
+
+---
+
+## Tabla 5. Auditoría y uso de la IA - Fase 4 (Back-end PHP y MySQL)
+
+| Sección | Integrante | Herramienta | Aporte de la IA | Aporte del integrante |
+| :--- | :--- | :--- | :--- | :--- |
+| **Base de datos y modelo de reservas** | Gonzalez, Walter (100 %) | Gemini — [Ver prompts 18 y 19 en prompts.md](./prompts.md) | Ayudó a plantear la estructura inicial de las tablas y a revisar las consultas de disponibilidad. | Diseño de las seis tablas, de las restricciones y de las reglas de negocio: abono del 30 %, vencimiento a los 45 minutos, cancelación con más de 2 horas y máximo de cuatro turnos. |
+| **Vistas dinámicas e integración** | Gonzalez, Walter (100 %) | Gemini — [Ver prompt 20 en prompts.md](./prompts.md) | Apoyó en la organización de los archivos y en la corrección de un error que aparecía por un choque con otro proyecto abierto. | Conversión de las ocho vistas a PHP, conexión con MySQL, validaciones del servidor y formularios con token CSRF. |
+| **Panel administrativo** | Gonzalez, Walter (100 %) | Gemini — [Ver prompt 20 en prompts.md](./prompts.md) | Aporte puntual en la maquetación de tablas y formularios del panel. | Validación de abonos, cobro en sitio, reserva asistida en dos pasos, pausa de canchas, bloqueos por mantenimiento y gestión de usuarios y mensajes. |
+| **Documentación y pruebas** | Gonzalez, Walter (100 %) | Gemini — [Ver prompts 20 y 21 en prompts.md](./prompts.md) | Ayuda para ordenar la documentación, redactar los comentarios y revisar que el código, el README y la auditoría digan lo mismo antes de las pruebas. | README de la fase, documento consolidado, lista de pruebas manuales y revisión final de cada pantalla. |
+
+---
+
+### Resumen de Distribución de Responsabilidades - Fase 4
+
+La Fase 4 fue asumida íntegramente por **Gonzalez, Walter (100 %)**: base de datos, back-end
+en PHP, vistas dinámicas, panel administrativo, documentación y pruebas.
+
+### Declaración del Uso de Inteligencia Artificial (IA) en la Fase 4
+
+Para esta fase se usó Gemini como apoyo puntual: para arreglar un error que aparecía porque
+el proyecto chocaba con otro que tenía abierto, para armar la estructura inicial de la base
+de datos, y para organizar los archivos y los comentarios del código. En el cierre se usó
+además para revisar la coherencia entre el código y la documentación y para ejecutar las
+pruebas de funcionamiento sobre la base real. El diseño de las reglas de negocio, la lógica
+de reservas y la revisión de cada pantalla son trabajo propio.
