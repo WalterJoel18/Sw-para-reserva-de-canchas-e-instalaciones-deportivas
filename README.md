@@ -22,6 +22,11 @@
 * **Sitio publicado (Fase 3):** [walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas](https://walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas/)
 * **Prototipo en Figma:** [Prototipo Sistema Reserva Canchas](https://www.figma.com/make/EEvgplJ9O26WOvQ37D1Pan/Prototipo-Sistema-Reserva-Canchas)
 
+> **Documento consolidado:** el informe completo de las cuatro fases (contenido de los PDF de
+> Fase 1 y Fase 2, informe de Fase 3, documentación de Fase 4 y todas las tablas de auditoría)
+> está en [`Documentacion Proyecto Birrias de One - Fases 1 a 4.docx`](Documentacion%20Proyecto%20Birrias%20de%20One%20-%20Fases%201%20a%204.docx).
+> Este README queda como resumen y guía de navegación del repositorio.
+
 ---
 
 ## 1. El proyecto en breve
@@ -94,7 +99,6 @@ Sw-para-reserva-de-canchas-e-instalaciones-deportivas/
 | :--- | :--- |
 | [`Documentacion Proyecto Birrias de One - Fases 1 a 4.docx`](Documentacion%20Proyecto%20Birrias%20de%20One%20-%20Fases%201%20a%204.docx) | Informe consolidado de las cuatro fases, con diagramas, wireframes y auditoría |
 | [`Codigo del proyecto fase 4/README.md`](Codigo%20del%20proyecto%20fase%204/README.md) | Instalación, estructura, modelo de datos, reglas y verificación del sistema |
-| [`Codigo del proyecto fase 4/PRUEBAS.md`](Codigo%20del%20proyecto%20fase%204/PRUEBAS.md) | Lista de pruebas manuales: funcionamiento, seguridad, consistencia y caídas del servidor |
 | [`Auditoria/Auditoria.md`](Auditoria/Auditoria.md) | Tablas de auditoría y uso de IA de las cuatro fases |
 | [`Auditoria/prompts.md`](Auditoria/prompts.md) | Registro de las consultas hechas a los asistentes de IA |
 | [`Auditoria/Anexos.pdf`](Auditoria/Anexos.pdf) | Material de clase sobre planificación de aplicaciones web |
@@ -108,3 +112,13 @@ la organización de los archivos y la corrección de errores. El análisis, las 
 negocio y la revisión final son trabajo del equipo. El detalle por integrante está en
 [`Auditoria/Auditoria.md`](Auditoria/Auditoria.md).
 
+## 8. Estado de la entrega
+
+| Entregable | Estado |
+| :--- | :--- |
+| Fase 1 — Definición y modelado | Terminada |
+| Fase 2 — Arquitectura de información y diseño | Terminada |
+| Fase 3 — Front-end HTML5 y CSS3 | Terminada |
+| Fase 4 — Back-end PHP y MySQL | Terminada |
+| Documento consolidado | Terminado |
+| Revisión visual en navegador de escritorio | Hecha en Chrome; la revisión en móvil queda pendiente del equipo |
