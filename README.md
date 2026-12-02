@@ -88,7 +88,6 @@ Sw-para-reserva-de-canchas-e-instalaciones-deportivas/
 ├── Wireframes/                                                Wireframes de las 6 vistas
 ├── Codigo del proyecto Fase 3/                                Front-end HTML5 + CSS3
 ├── Codigo del proyecto fase 4/                                Back-end PHP + MySQL (local)
-├── Codigo para InfinityFree/                                  La misma Fase 4 lista para el hosting
 ├── index.html                                                 Portada publicada en GitHub Pages
 └── README.md
 ```
@@ -98,7 +97,6 @@ Sw-para-reserva-de-canchas-e-instalaciones-deportivas/
 | Documento | Contenido |
 | :--- | :--- |
 | [`Documentacion final.pdf`](Documentacion%20final.pdf) | Informe consolidado de las cuatro fases, con diagramas y wireframes |
-| [`Codigo del proyecto fase 4/README.md`](Codigo%20del%20proyecto%20fase%204/README.md) | Instalación, estructura, modelo de datos y reglas del sistema |
 | [`Auditoria/Auditoria.md`](Auditoria/Auditoria.md) | Tablas de auditoría y uso de IA de las cuatro fases |
 | [`Auditoria/prompts.md`](Auditoria/prompts.md) | Registro de las consultas hechas a los asistentes de IA |
 | [`Auditoria/Accesibilidad.md`](Auditoria/Accesibilidad.md) | Contraste, teclado, lector de pantalla y resultado de Lighthouse |
