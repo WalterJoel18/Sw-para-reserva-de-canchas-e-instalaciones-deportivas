@@ -65,9 +65,3 @@ Resultados antes y después de las correcciones en Chrome/Edge:
 | `login.php` | 90 | 100 |
 
 Fallos corregidos que detectó Lighthouse: `aria-label` sobre un `label` sin rol en el menú móvil, texto alternativo repetido en el logo, salto de encabezados en los filtros del catálogo, y los contrastes del pie de página y del botón de WhatsApp.
-
----
-
-## Pendiente antes de exponer
-
-* Correr la prueba con **Narrador de Windows** y monitor tapado en el equipo de la exposición sobre el flujo completo (catálogo, ficha, reserva de dos turnos, acceso y panel) para confirmar el anuncio de alertas.
