@@ -1,205 +1,181 @@
 # Registro de Consultas y Uso de Asistentes IA
 
-El siguiente documento recopila los prompts representativos utilizados durante el análisis, estructuración técnica y maquetación de los entregables del proyecto, registrando la interacción con los entornos de desarrollo asistido (Gemini / Antigravity IDE).
+Aquí están los prompts principales que usamos con Gemini y Antigravity IDE durante las cuatro fases del proyecto.
 
 ---
 
-## Fase 1: Definición y Modelado Web
+## Fase 1: Definición y modelado
 
-### Consulta 1: Sintaxis y Cardinalidad en Mermaid
-
+### Consulta 1: Diagrama de clases en Mermaid
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Generar la estructura base en sintaxis Mermaid para el modelo de clases y navegación.
-* **Prompt representativo:**
-  > "Tengo las clases Usuario, Cancha, Horario, Reserva y CodigoAcceso con sus respectivos atributos y métodos del sistema. Genera la sintaxis Mermaid de tipo classDiagram respetando que Usuario realiza Reservas (1 a N), Cancha se asocia a Reservas y Horarios (1 a N), y CodigoAcceso valida al Administrador."
-* **Uso y aporte intelectual:** Se tomó la sintaxis del diagrama generada como plantilla inicial y se corrigieron manualmente los tipos de datos, visibilidad de métodos y cardinalidades para adecuarlos a los requisitos del sistema.
+* **Objetivo:** Sacar la base en Mermaid para el diagrama de clases y navegación.
+* **Prompt:**
+  > "Tengo las clases Usuario, Cancha, Horario, Reserva y CodigoAcceso con sus atributos y métodos. Hazme un diagrama de clases en Mermaid donde Usuario tenga Reservas (1 a N), Cancha se relacione con Reservas y Horarios (1 a N), y CodigoAcceso valide al Administrador."
+* **Qué usamos:** Tomamos la plantilla generada y corregimos a mano los tipos de datos, la visibilidad de los métodos y las relaciones según lo que pedía el proyecto.
 
-### Consulta 2: Estructuración y Tabulación de Requisitos
-
+### Consulta 2: Tablas de requisitos
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Maquetación limpia en Markdown de las matrices de requisitos y escenarios.
-* **Prompt representativo:**
-  > "Organiza los requisitos funcionales (RF-01 a RF-09) y los escenarios de uso en tablas de Markdown limpias con columnas para código, módulo, descripción y rol de usuario asignado."
-* **Uso y aporte intelectual:** Se adoptó la disposición en tablas Markdown para mantener una presentación uniforme en el README del repositorio.
+* **Objetivo:** Pasar los requisitos y escenarios a tablas ordenadas en Markdown.
+* **Prompt:**
+  > "Ordena los requisitos funcionales (RF-01 a RF-09) y los escenarios de uso en tablas Markdown con columnas para código, módulo, descripción y rol."
+* **Qué usamos:** Dejamos el formato en tablas para que el README del repositorio quedara ordenado y fácil de leer.
 
 ---
 
-## Fase 2: Arquitectura de Información y Navegación
+## Fase 2: Arquitectura de información y navegación
 
-### Consulta 3: Desacoplamiento de Dimensiones en el Catálogo
-
+### Consulta 3: Separación de filtros en el catálogo
 * **Herramienta:** Antigravity IDE / Gemini
-* **Objetivo:** Normalizar la taxonomía de instalaciones deportivas para evitar filtros redundantes.
-* **Prompt representativo:**
-  > "En el catálogo de canchas tengo fútbol, fútbol sala, pádel y tenis mezclando superficie y modalidad. Ayúdame a separar conceptualmente estas variables para que sirvan tanto para filtros facetados como para atributos de base de datos."
-* **Uso y aporte intelectual:** Se estableció la taxonomía multidimensional en cuatro ejes independientes (disciplina, modalidad, superficie y entorno), integrándola en la sección 1.2 B del informe.
+* **Objetivo:** Ordenar las categorías de las canchas para no mezclar deporte, superficie y tipo de cancha.
+* **Prompt:**
+  > "En el catálogo tengo fútbol, fútbol sala, pádel y tenis mezclando superficie y modalidad. Ayúdame a separar estas variables para usarlas en los filtros y en la base de datos."
+* **Qué usamos:** Dividimos la clasificación en cuatro ejes independientes (disciplina, modalidad, superficie y cubierta) y la pusimos en la sección 1.2 B del informe.
 
-### Consulta 4: Depuración Arquitectónica del Sitemap
-
+### Consulta 4: Limpieza del mapa del sitio (Sitemap)
 * **Herramienta:** Antigravity IDE / Gemini
-* **Objetivo:** Separar la jerarquía de páginas navegables de los componentes de interacción en capa de UI.
-* **Prompt representativo:**
-  > "Revisa este borrador de Sitemap. Necesito que los modales (como confirmación de reserva o cancelación) no se representen como páginas de navegación con URL independiente, sino como interacciones sobrepuestas en las pantallas de nivel 2."
-* **Uso y aporte intelectual:** Se depuró el árbol jerárquico del Sitemap para dejar exclusivamente rutas navegables (`1.0` a `8.2`), reubicando los modales como componentes contextuales de Nivel 3.
+* **Objetivo:** Dejar en el Sitemap solo las páginas reales y separar las ventanas emergentes.
+* **Prompt:**
+  > "Revisa este borrador del Sitemap. Quiero que las ventanas de confirmación o cancelación no aparezcan como páginas aparte con su propia URL, sino como avisos dentro de las pantallas principales."
+* **Qué usamos:** Dejamos en el árbol únicamente las rutas navegables (1.0 a 8.2) y movimos las ventanas emergentes al Nivel 3.
 
-### Consulta 5: Accesibilidad Universal en Disponibilidad (WCAG 2.1 AA) y Diseño Móvil
-
+### Consulta 5: Accesibilidad en horarios y vista móvil
 * **Herramienta:** Antigravity IDE / Gemini
-* **Objetivo:** Definir la regla multimodal para los indicadores de estado del calendario y la solución responsiva para pantallas móviles.
-* **Prompt representativo:**
-  > "Para la matriz de disponibilidad de horarios de las canchas, ¿cómo garantizo que los estados libre, ocupado y mantenimiento cumplan con el estándar de accesibilidad WCAG 2.1 Nivel AA para usuarios con daltonismo, y cómo debe adaptarse la cuadrícula en dispositivos móviles para no requerir scroll horizontal?"
-* **Uso y aporte intelectual:** Se adoptó la estrategia de señalización multimodal combinando color de alto contraste (4.5:1), texto explícito e iconografía etiquetada, junto con el colapso responsivo a un carrusel selector de fecha con lista vertical de bloques en móviles, incorporándolo en la sección 1.4 B del informe.
+* **Objetivo:** Hacer que los horarios se entiendan sin depender solo del color y se vean bien en celular.
+* **Prompt:**
+  > "Para la tabla de horarios de las canchas, ¿cómo hago que los estados libre, ocupado y mantenimiento cumplan con WCAG 2.1 AA para personas con daltonismo, y cómo la adapto al celular para que no haya que deslizar de lado?"
+* **Qué usamos:** Combinamos colores con buen contraste (4.5:1), texto visible en cada estado e íconos claros, y en móvil cambiamos la tabla por un selector de fecha con lista vertical (sección 1.4 B).
 
-### Consulta 6: Manejo de Concurrencia y Validación Transaccional en Agendamiento
-
+### Consulta 6: Doble reserva al mismo tiempo
 * **Herramienta:** Antigravity IDE / Gemini
-* **Objetivo:** Diseñar el mecanismo de control de colisiones de turnos para condiciones de carrera en la reserva web.
-* **Prompt representativo:**
-  > "Necesito modelar qué ocurre si dos usuarios intentan confirmar la misma cancha en el mismo horario simultáneamente. ¿Cómo justificamos técnicamente la verificación en dos pasos y el manejo de condiciones de carrera a nivel de arquitectura web para que sea coherente con el flujo alterno de casos de uso?"
-* **Uso y aporte intelectual:** Se diseñó la regla de validación transaccional inmediata en el servidor previa al registro (`COMMIT`), definiendo el mensaje de excepción controlado y la actualización automática de la vista, integrándolo en la sección 1.4 C y en el rombo de decisión del Flujo 1.
+* **Objetivo:** Definir qué pasa si dos personas intentan apartar la misma cancha y hora al mismo tiempo.
+* **Prompt:**
+  > "Necesito explicar qué pasa si dos usuarios intentan confirmar la misma cancha a la misma hora a la vez. ¿Cómo justificamos la doble verificación en el servidor para que coincida con el flujo alterno de los casos de uso?"
+* **Qué usamos:** Se definió la validación final en el servidor justo antes de guardar la reserva, junto con el mensaje de error y la recarga de horarios en la sección 1.4 C y en el Flujo 1.
 
-### Consulta 7: Estructuración y Bifurcaciones de Flujos de Tareas Críticas
-
+### Consulta 7: Paso a paso de los flujos principales
 * **Integrante:** Sanchez, Jose
 * **Herramienta:** Gemini
-* **Objetivo:** Estructurar el paso a paso secuencial de los flujos de navegación incorporando bifurcaciones lógicas y manejo de excepciones.
-* **Prompt representativo:**
-  > "Tengo los escenarios de agendamiento y cancelación de reservas del sistema de canchas. Ayúdame a estructurar el flujo paso a paso (entre 5 y 7 pasos) en un diagrama de flujo lógico, incluyendo los rombos de decisión para cuando el usuario no tiene sesión activa o cuando fallan los datos del formulario."
-* **Uso y aporte intelectual:** Se tomó la estructura lógica de bifurcaciones propuesta y se adaptaron manualmente los identificadores de pantallas (1.0 a 8.2), las precondiciones específicas y la conservación de datos en memoria para evitar pérdida de información.
+* **Objetivo:** Armar el paso a paso de los flujos con sus decisiones y errores posibles.
+* **Prompt:**
+  > "Tengo los escenarios para reservar y cancelar canchas. Ayúdame a armar un diagrama de flujo de 5 a 7 pasos, incluyendo qué pasa si el usuario no ha iniciado sesión o si falla algún dato del formulario."
+* **Qué usamos:** Usamos la estructura de decisiones propuesta y ajustamos los códigos de pantalla (1.0 a 8.2), las precondiciones y la regla de no perder los datos escritos si hay un error.
 
-### Consulta 8: Depuración de Inconsistencias y Casos Borde en Flujos Administrativos
-
+### Consulta 8: Corrección de flujos del administrador
 * **Integrante:** Sanchez, Jose
 * **Herramienta:** Gemini
-* **Objetivo:** Limar impurezas, redundancias e incoherencias técnicas en los flujos de administración (bloqueo de canchas y reserva asistida).
-* **Prompt representativo:**
-  > "Revisa estos borradores de flujo para el panel de administración: bloqueo por mantenimiento y registro de reserva presencial o telefónica. Señala posibles incoherencias o pasos redundantes para que el flujo sea directo y contemple qué pasa si el horario ya fue reservado o si hay reservas activas en el rango."
-* **Uso y aporte intelectual:** Se eliminaron pasos redundantes en la interacción administrativa y se incorporaron las validaciones de colisión de turnos y advertencia previa de reservas vigentes, vinculándolas formalmente con los casos de uso CU-08 y CU-09.
+* **Objetivo:** Quitar pasos repetidos en los flujos de bloqueo por mantenimiento y reserva presencial.
+* **Prompt:**
+  > "Revisa estos flujos del panel de administración: bloqueo por mantenimiento y reserva presencial o por teléfono. Señala pasos repetidos o fallas lógicas, y dime qué validar si ese horario ya está ocupado."
+* **Qué usamos:** Quitamos pasos redundantes y agregamos avisos cuando ya hay reservas activas en ese horario, conectando todo con los casos de uso CU-08 y CU-09.
 
-
-### Consulta 9: Ampliación de Disciplinas, Canchas y Normativa de Equipamiento
-
+### Consulta 9: Más deportes y reglas de calzado
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Ampliar el catálogo de instalaciones a 6 disciplinas (Fútbol, Básquetbol, Tenis, Pádel, Voleibol y Bádminton) y 9 tipologías de cancha, estructurando normativas técnicas de calzado según superficie.
-* **Prompt representativo:**
-  > "Necesitamos incorporar más deportes e instalaciones al complejo: fútbol sintético, fútbol sala techado, básquetbol de cemento y techado, tenis, pádel, voleibol de cemento y al aire libre, y bádminton. Ayúdame a definir la normativa de calzado y equipamiento por tipo de superficie (tabloncillo non-marking, césped sintético, concreto, etc.) y a desacoplar la taxonomía en 4 dimensiones."
-* **Uso y aporte intelectual:** Se estructuraron las especificaciones técnicas y requerimientos de indumentaria por superficie en la sección 1.1 A, y se normalizó la taxonomía multidimensional en la sección 1.2 B para sustentar el catálogo ampliado de 9 canchas.
+* **Objetivo:** Ampliar el complejo a 6 deportes (Fútbol, Básquetbol, Tenis, Pádel, Voleibol y Bádminton) y detallar el calzado permitido por superficie.
+* **Prompt:**
+  > "Queremos agregar más deportes: fútbol sintético, fútbol sala techado, básquetbol, tenis, pádel, voleibol y bádminton. Ayúdame a definir qué calzado se permite según el piso (tabloncillo, césped sintético, cemento, etc.) y a ordenar las categorías."
+* **Qué usamos:** Redactamos las reglas de calzado por tipo de piso (sección 1.1 A) y ordenamos las categorías del catálogo (sección 1.2 B).
 
-### Consulta 10: Lógica de Abonos, Política TTL para Reservas Fantasma y Regla de Cancelación
-
+### Consulta 10: Abono del 30 %, vencimiento (TTL) y cancelación
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Resolver el vacío operativo de reservas sin pasarela web, diseñar la política de caducidad temporal para turnos no abonados e insertar el rombo de 2 horas en la cancelación.
-* **Prompt representativo:**
-  > "El alcance del proyecto descarta pasarelas de pago externas. ¿Cómo modelamos la reserva web en estado Pendiente para que el cliente transfiera el abono por Yappy y envíe el comprobante por WhatsApp antes de que el administrador la confirme? Además, ¿cómo evitamos reservas fantasma que bloqueen turnos indefinidamente (política TTL), y cómo ajustamos el Flujo 2 en Mermaid para verificar la regla de más de 2 horas antes de cancelar?"
-* **Uso y aporte intelectual:** Se diseñó el ciclo de estados de la reserva (Pendiente -> Confirmada -> Completada), la política Time-To-Live (TTL de 45 min) con liberación automática de bloques en la sección 1.4 C, el desglose de 4 importes en la tarjeta de reserva (1.1 B), y se incorporó el nodo de decisión de 2 horas en el diagrama Mermaid del Flujo 2 (RF-08).
+* **Objetivo:** Resolver cómo funciona el abono sin pasarela de pagos, evitar reservas fantasma y poner el límite de 2 horas para cancelar.
+* **Prompt:**
+  > "El proyecto no tiene pasarela de pagos en línea. ¿Cómo manejamos la reserva en estado Pendiente mientras el cliente transfiere por Yappy y manda el comprobante por WhatsApp? También necesito evitar que dejen turnos bloqueados sin pagar (TTL) y agregar la regla de más de 2 horas para cancelar en el diagrama."
+* **Qué usamos:** Definimos los estados (Pendiente, Confirmada y Completada), el vencimiento a los 45 minutos que libera los horarios (sección 1.4 C), el desglose de montos en la tarjeta y el paso de validación de 2 horas en el Flujo 2.
 
-### Consulta 11: Módulo POS de Liquidación en Sitio y Modelado del Flujo 6
-
+### Consulta 11: Cobro en sitio y Flujo 6
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Diseñar la interacción del cobro presencial en ventanilla y modelar el Flujo 6 en Mermaid para completar el ciclo de vida de la reserva.
-* **Prompt representativo:**
-  > "Cuando el cliente se presenta a jugar adeuda el saldo restante. Necesito diseñar un modal tipo punto de venta (POS) para el recepcionista que permita cobrar en efectivo o Yappy presencial y transicionar la reserva a Completada, y generar el diagrama de flujo Mermaid paso a paso (Flujo 6)."
-* **Uso y aporte intelectual:** Se incorporó el Modal de Liquidación en Sitio (POS) en los modales de Nivel 3 (sección 1.3), se añadieron las etiquetas operativas en 1.4 A, y se construyó el Flujo 6 completo con su ficha técnica y diagrama de decisión en la sección 4.6.
+* **Objetivo:** Diseñar el cobro del saldo restante cuando el cliente llega a jugar.
+* **Prompt:**
+  > "Cuando el cliente llega a la cancha todavía debe el saldo pendiente. Necesito diseñar una ventana de cobro para el recepcionista (efectivo o Yappy) que cierre la reserva como Completada, y su diagrama de flujo en Mermaid (Flujo 6)."
+* **Qué usamos:** Agregamos la ventana de cobro en sitio en el Nivel 3 (sección 1.3), sus etiquetas en 1.4 A y el Flujo 6 completo en la sección 4.6.
 
-### Consulta 12: Refinamiento de Reglas de Negocio, Eliminación de CRUD de Canchas y Coherencia de Estados
-
+### Consulta 12: Canchas fijas y ajuste general de reglas
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Adecuar el sistema a canchas precargadas (sin CRUD ni pantalla 8.1.1), fijar el abono al 30 %, formalizar la regla estricta de 2 horas (bloqueando creación/cancelación con 2 horas o menos), incluir el motivo de cancelación en el Flujo 2, separar el cobro POS del cierre del turno (Completada al terminar el partido), y unificar el estado Cancelada con motivo Vencimiento del TTL.
-* **Prompt representativo:**
-  > "Necesito ajustar la Fase 2 para que sea 100% coherente: elimina cualquier mención de CRUD o agregar/editar canchas (las canchas vienen precargadas y el admin solo conmuta Activa/Inactiva, eliminando la pantalla 8.1.1). Fija el abono al 30% como valor fijo del sistema. Cierra la regla de anticipación a 'no permite crear ni cancelar reservas cuando faltan 2 horas o menos' e incluye el paso de registrar el motivo de cancelación en el Flujo 2. En el POS y reserva asistida, separa el cobro presencial (el saldo queda en 0 y se emite comprobante) de la finalización del turno (pasa a Completada cuando el partido termina). Finalmente, unifica que el TTL deja la reserva en estado Cancelada con motivo Vencimiento del TTL."
-* **Uso y aporte intelectual:** Se depuró la arquitectura de información eliminando la pantalla 8.1.1 en sitemap y navegación, se rediseñó el Flujo 3 para alternancia de estado con toggle switch, se ajustaron los diagramas Mermaid de los flujos 2, 5 y 6, y se normalizaron los textos normativos de anticipación y estados en todo el documento.
+* **Objetivo:** Dejar claro que las canchas vienen precargadas (sin crear ni borrar), fijar el abono al 30 % y unificar los estados de cancelación.
+* **Prompt:**
+  > "Ajusta la Fase 2 para que todo coincida: quita cualquier opción de crear, editar o borrar canchas (vienen precargadas y el admin solo las activa o pausa). Fija el abono en 30 %. Deja claro que no se puede reservar ni cancelar con 2 horas o menos, pide motivo al cancelar, separa el cobro en caja del fin del partido y unifica el vencimiento TTL como reserva cancelada por vencimiento."
+* **Qué usamos:** Quitamos la pantalla extra de gestión de canchas, ajustamos el Flujo 3 a un interruptor de activar/pausar, corregimos los diagramas de los flujos 2, 5 y 6 y unificamos los textos en todo el informe.
 
-### Consulta 13: Aclaración de TTL y Validación, Regla Estricta de Cancelación, Diferenciación de Comprobantes, Desglose por Duración y Estructura de Secciones
-
+### Consulta 13: Detalles finales de la Fase 2 y enlace a Figma
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Perfeccionar la regla operativa del TTL (la reserva permanece Pendiente hasta que el administrador valide el abono; si no se valida en el TTL, se cancela y libera el horario), unificar la regla cerrada de cancelación («Cancelable únicamente si faltan más de 2 horas; a las 2 horas exactas o menos no se permite»), diferenciar formalmente la constancia de abono del comprobante de liquidación final, desglosar las tarifas según la duración seleccionada (1 hora vs. 2 horas), e integrar formalmente las Secciones 5 (Wireframes), 6 (Prototipo con enlace a Figma) y 7 (Auditoría) conforme a la rúbrica oficial.
-* **Prompt representativo:**
-  > "Ajusta la regla del TTL para que quede inequívoca: la reserva permanece Pendiente hasta que el administrador valide el abono; si no queda Confirmada dentro del TTL, se cancela y se libera el horario, aclarando qué pasa si el comprobante se envía a tiempo pero no se valida antes de expirar. Cambia 'Cancelable hasta 2 h' por 'Cancelable únicamente si faltan más de 2 horas; a las 2 horas exactas o menos no se permite'. Distingue formalmente el comprobante de abono (constancia) del comprobante de liquidación final (saldo en $0.00). Indica que el desglose económico depende de la duración del turno y da ejemplos para 1 y 2 horas. Finalmente, estructura formalmente la Sección 5 de Wireframes y la Sección 6 de Prototipo de Interfaz con su enlace a Figma, cerrando con la Sección 7 de Auditoría según la rúbrica oficial."
-* **Uso y aporte intelectual:** Se actualizaron las especificaciones en las secciones 1.1, 1.3, 1.4, 2.2, y 4 (Flujos 1 y 2), y se redactaron formalmente las secciones 5 (Wireframes), 6 (Prototipo de Interfaz en Figma) y 7 (Auditoría y Declaración de IA con Tabla 3), asegurando la concordancia total entre el documento escrito, los wireframes y el prototipo interactivo.
-
+* **Objetivo:** Afinar la redacción del TTL, distinguir los dos comprobantes, dar ejemplos por horas y cerrar las secciones de wireframes, prototipo y auditoría.
+* **Prompt:**
+  > "Aclara que la reserva sigue Pendiente hasta que el admin valide el abono; si no se valida dentro del TTL, se cancela y libera el turno. Cambia 'cancelable hasta 2 h' por 'solo si faltan más de 2 horas'. Distingue el comprobante de abono del recibo final con saldo en $0.00, da ejemplos para reservas de 1 y 2 horas, y ordena las secciones finales de Wireframes, Prototipo en Figma y Auditoría."
+* **Qué usamos:** Actualizamos las secciones 1 y 4 del informe y redactamos las secciones 5 (Wireframes), 6 (Prototipo en Figma) y 7 (Auditoría).
 
 ---
 
-## Fase 3: Implementación Front-End (HTML5 Semántico y CSS3 Puro)
+## Fase 3: Diseño web y pantallas
 
-### Consulta 14: Corrección de Botones, Modales y Navegación sin JavaScript
-
+### Consulta 14: Botones y ventanas emergentes sin scripts externos
 * **Integrante:** Gonzalez, Walter / Meneses, Alexander
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Resolver problemas en botones interactivos que no respondían o no navegaban adecuadamente al eliminar JavaScript, e implementar modales accesibles mediante CSS puro.
-* **Prompt representativo:**
-  > "Estamos migrando todo el proyecto a HTML5 y CSS3 puro sin JavaScript para la entrega de la Fase 3. Algunos botones como 'Inhabilitar horario', 'Constancia de Abono' y 'Salir' dejaron de funcionar o no abren las ventanas modales. ¿Cómo podemos implementar la apertura y cierre de ventanas modales usando la pseudo-clase `:target` de CSS, y cómo asegurar que los botones de navegación y cierre funcionen de forma nativa sin eventos `onclick`?"
-* **Uso y aporte intelectual:** Se implementó la técnica de modales con `#id` y `:target` en `admin.html`, `detalle.html` y `reservas.html`, habilitando la apertura y cierre con enlaces nativos, y se restableció el botón 'Salir' enlazado formalmente a `login.html`.
+* **Objetivo:** Hacer que los botones, enlaces y ventanas emergentes funcionen usando solo HTML5 y CSS3.
+* **Prompt:**
+  > "Estamos armando la Fase 3 solo con HTML5 y CSS3. Algunos botones como 'Inhabilitar horario', 'Constancia de Abono' y 'Salir' no abren sus ventanas o no navegan bien. ¿Cómo podemos abrir y cerrar esas ventanas usando solo selectores de CSS y enlaces nativos?"
+* **Qué usamos:** Aplicamos ventanas modales manejadas con enlaces internos y selectores de estado en las páginas de administración, detalle y reservas, y conectamos el botón "Salir" a la pantalla de acceso.
 
-### Consulta 15: Unificación y Limpieza de Contenedores `<div>` Fragmentados
-
+### Consulta 15: Limpieza de bloques repetidos en las pantallas
 * **Integrante:** Sanchez, Jose / Rozette, Jose
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Refactorizar el código HTML eliminando `<div>` innecesarios, anidados o dispersos, sustituyéndolos por elementos semánticos de HTML5.
-* **Prompt representativo:**
-  > "En las tarjetas del catálogo y en la vista de detalle tenemos muchos `<div>` anidados y separados para mostrar precios, botones y badges, lo que hace el código difícil de mantener y poco semántico. Ayúdanos a unificar estos contenedores, agrupar las secciones lógicas y reemplazar los `<div>` genéricos por etiquetas semánticas como `<main>`, `<section>`, `<article>`, `<aside>`, `<header>` y `<footer>`."
-* **Uso y aporte intelectual:** Se consolidaron estructuras fragmentadas en contenedores semánticos cohesivos (`.tarjeta-reserva`, `.deporte-card`, `.grid-catalogo`), reduciendo la profundidad del árbol DOM y mejorando la legibilidad del código.
+* **Objetivo:** Quitar contenedores repetidos en las tarjetas y tablas para dejar una estructura más limpia.
+* **Prompt:**
+  > "En las tarjetas del catálogo y la ficha de cancha hay muchos contenedores metidos unos dentro de otros para mostrar precios, botones y etiquetas. Ayúdanos a agrupar mejor estas partes y usar una estructura más clara con encabezados, secciones y pie de página."
+* **Qué usamos:** Simplificamos las tarjetas de reservas, deportes y catálogo, reduciendo bloques innecesarios para que el código fuera más fácil de leer.
 
-### Consulta 16: Propuesta de Modularización y División de Archivos CSS
-
+### Consulta 16: Organización de los archivos de estilos
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Reestructurar los estilos de una hoja monolítica hacia una arquitectura limpia y modular de archivos CSS.
-* **Prompt representativo:**
-  > "Inicialmente teníamos los estilos concentrados en un solo archivo grande con estilos en línea dispersos. Propon una mejor división y organización de archivos CSS para un proyecto web académico robusto, separando los estilos globales, los componentes modulares y el diseño responsivo."
-* **Uso y aporte intelectual:** Se adoptó la división arquitectónica en tres archivos especializados: `estilos.css` (variables de color, tipografía, reset y accesibilidad), `componentes.css` (botones, tarjetas, tablas, formularios, modales y microinteracciones) y `responsive.css` (media queries y adaptabilidad para dispositivos móviles y tabletas).
+* **Objetivo:** Separar un archivo de estilos muy grande en varios archivos ordenados.
+* **Prompt:**
+  > "Al principio teníamos todos los estilos juntos en un solo archivo grande. Propón una forma limpia de dividirlos para separar la base general, los componentes y la versión móvil."
+* **Qué usamos:** Dividimos el diseño en tres hojas: una para colores y tipografía general, otra para tarjetas, botones y tablas, y una tercera para la adaptación a celular y tableta.
 
-### Consulta 17: Fuentes de Inspiración de Diseño, Botones Modernos y Microinteracciones
-
+### Consulta 17: Referencias visuales para botones y tarjetas
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini / Antigravity IDE
-* **Objetivo:** Obtener referencias de diseño web y patrones visuales modernos para botones, tarjetas y estados interactivos sin dependencias externas.
-* **Prompt representativo:**
-  > "Recomienda plataformas y recursos web para inspirarnos en el diseño de botones modernos, tarjetas de productos y efectos hover atractivos en CSS puro (como Uiverse.io). Además, ¿cómo podemos diseñar microinteracciones con sombras verdes institucionalmente coherentes (`#2E7D32`) y elevaciones suaves al pasar el cursor sobre las tarjetas de deportes y pasos del proceso?"
-* **Uso y aporte intelectual:** Se exploraron patrones de diseño en Uiverse.io y repositorios de componentes UI, adoptando la guía para el botón de limpieza de filtros, las tarjetas con esquinas redondeadas (`border-radius: 24px`), las sombras difusas multicapa (`--sombra-verde`, `--sombra-verde-hover`) y las transiciones con curvas Bézier cúbicas.
-
+* **Objetivo:** Buscar ideas visuales para botones, tarjetas y efectos al pasar el cursor usando solo CSS.
+* **Prompt:**
+  > "Recomiéndanos páginas para inspirarnos en botones modernos, tarjetas y efectos visuales en CSS puro (como Uiverse.io). También dinos cómo hacer sombras verdes suaves acorde a nuestra paleta (#2E7D32) al pasar el cursor por las tarjetas."
+* **Qué usamos:** Revisamos ideas de Uiverse.io para el botón de limpiar filtros, las tarjetas redondeadas, las sombras verdes y las transiciones suaves.
 
 ---
 
-## Fase 4: Back-end PHP y MySQL
+## Fase 4: Base de datos y servidor
 
 ### Consulta 18: Estructura de la base de datos
-
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini
-* **Objetivo:** Pasar el modelo de clases de la Fase 1 a tablas de MySQL para las reservas por turnos.
-* **Prompt representativo:**
-  > "Tengo el modelo de clases del sistema de canchas (Usuario, Cancha, Reserva, Horario, Bloqueo y Mensaje). Ayúdame a convertirlo en tablas de MySQL, teniendo en cuenta que una reserva puede ocupar varios turnos de una hora y que dos personas no pueden reservar la misma cancha a la misma hora."
-* **Uso y aporte intelectual:** Se tomó la propuesta de separar la cabecera de la reserva de sus bloques horarios, y se agregó la restricción única por cancha, fecha y hora para impedir la doble reserva.
+* **Objetivo:** Pasar el modelo de clases de la Fase 1 a tablas de MySQL para reservas por hora.
+* **Prompt:**
+  > "Tengo el modelo de clases del sistema (Usuario, Cancha, Reserva, Horario, Bloqueo y Mensaje). Ayúdame a convertirlo en tablas de MySQL, tomando en cuenta que una reserva puede tener varios turnos de una hora y que no puede haber dos reservas en la misma cancha a la misma hora."
+* **Qué usamos:** Separamos la reserva principal de sus bloques horarios y agregamos una restricción única por cancha, fecha y hora para evitar reservas duplicadas.
 
-### Consulta 19: Consultas de disponibilidad y reglas de negocio
-
+### Consulta 19: Consultas de horarios y abono
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini
-* **Objetivo:** Resolver en SQL la disponibilidad semanal y el cálculo del abono.
-* **Prompt representativo:**
-  > "Necesito una consulta que, para una cancha y una semana, me devuelva cada turno de 06:00 a 22:00 con su estado: libre, ocupado, pendiente o mantenimiento. También necesito calcular el total, el abono del 30 % y el saldo de una reserva de varias horas."
-* **Uso y aporte intelectual:** Se ajustó la consulta para que uniera reservas, bloques y mantenimiento en una sola lectura por semana, y se fijó el redondeo del abono a dos decimales.
+* **Objetivo:** Consultar en SQL la disponibilidad de la semana y calcular el abono.
+* **Prompt:**
+  > "Necesito una consulta que, para una cancha y una semana, devuelva cada turno de 06:00 a 22:00 con su estado: libre, ocupado, pendiente o mantenimiento. También necesito calcular el total, el abono del 30 % y el saldo cuando eligen varias horas."
+* **Qué usamos:** Ajustamos la consulta para leer reservas, bloques y mantenimientos juntos por semana y dejamos el cálculo del abono redondeado a dos decimales.
 
-### Consulta 20: Organización de archivos y corrección de errores
-
+### Consulta 20: Orden de carpetas y error en XAMPP
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini
-* **Objetivo:** Ordenar el proyecto en carpetas, corregir un error de conexión y comentar el código.
-* **Prompt representativo:**
-  > "El proyecto me daba un error porque chocaba con otro proyecto que tengo en XAMPP. Además tengo todos los archivos sueltos en una sola carpeta. Ayúdame a separar la configuración, los modelos, los includes y los estilos, y a dejar comentarios claros en cada archivo."
-* **Uso y aporte intelectual:** Se adoptó la separación en `config/`, `includes/`, `css/`, `img/` y `sql/`, se corrigió el conflicto de conexión y se revisaron los comentarios para que explicaran la lógica y no lo obvio.
+* **Objetivo:** Ordenar el proyecto en carpetas, resolver un error de conexión y aclarar comentarios.
+* **Prompt:**
+  > "El proyecto me daba un error porque chocaba con otro que tengo en XAMPP. Además tengo todos los archivos sueltos. Ayúdame a separarlos en carpetas para configuración, estilos, imágenes y base de datos, y a dejar comentarios claros."
+* **Qué usamos:** Organizamos el proyecto en sus carpetas correspondientes, arreglamos el conflicto de conexión y dejamos comentarios que explican la lógica principal.
 
-### Consulta 21: Revisión final de coherencia y pruebas
-
+### Consulta 21: Revisión final y pruebas
 * **Integrante:** Gonzalez, Walter
 * **Herramienta:** Gemini
-* **Objetivo:** Comprobar que el código, el README y la auditoría dicen lo mismo, y probar el sistema completo antes de la entrega.
-* **Prompt representativo:**
-  > "Revisa el proyecto completo: que los textos de la documentación coincidan con lo que hace el código, que los errores se muestren de forma entendible para el usuario, y prueba el registro, las reservas, las cancelaciones y el panel con la base de datos real."
-* **Uso y aporte intelectual:** Se adoptaron mensajes de error propios para formularios vencidos, fallos internos y base de datos sin conexión; se comparó el esquema de las seis tablas con las consultas del código y se corrigieron los textos que ya no coincidían con las pantallas. Las reglas de negocio siguen siendo las definidas por el equipo.
+* **Objetivo:** Verificar que la documentación coincida con el programa y probar todo antes de entregar.
+* **Prompt:**
+  > "Revisa todo el proyecto: que la documentación coincida con lo que hace el programa, que los errores se muestren claros para el usuario, y prueba el registro, las reservas, cancelaciones y el panel con la base de datos real."
+* **Qué usamos:** Mejoramos los mensajes de error para formularios vencidos o fallos de conexión, comparamos las seis tablas con las consultas del programa y corregimos textos desactualizados en la documentación.
