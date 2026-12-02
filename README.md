@@ -19,7 +19,7 @@
 ## Avance del proyecto
 
 * **Repositorio:** [github.com/WalterJoel18/Sw-para-reserva-de-canchas-e-instalaciones-deportivas](https://github.com/WalterJoel18/Sw-para-reserva-de-canchas-e-instalaciones-deportivas)
-* **Sitio publicado (Fase 3):** [walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas](https://walterjoel18.github.io/Sw-para-reserva-de-canchas-e-instalaciones-deportivas/)
+* **Sitio publicado:** [birrias-one.infinityfreeapp.com](https://birrias-one.infinityfreeapp.com/)
 * **Prototipo en Figma:** [Prototipo Sistema Reserva Canchas](https://www.figma.com/make/EEvgplJ9O26WOvQ37D1Pan/Prototipo-Sistema-Reserva-Canchas)
 
 > **Documento consolidado:** el informe completo de las cuatro fases está en
